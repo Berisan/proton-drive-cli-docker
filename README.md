@@ -21,13 +21,13 @@ docker build -t cli-test:latest .
 Example run command:
 
 ```sh
-docker run -it --rm -v ~/proton-drive-data:/proton-drive-data -v ~/proton-drive-workdir:/workdir cli-test:latest
+docker run -itu $(id -u) --rm -v ~/proton-drive-data:/proton-drive-data -v /:/rootfs cli-test:latest
 ```
 
 Volumes required:
 
 - `/proton-drive-data`: Cache and application files used by the CLI are stored here.
-- `/workdir`: Used for accessing files/folders from the host system for up/downloading.
+- `/rootfs`: Used for accessing files/folders from the host system for up/downloading.
 
 Learn about CLI usage in the [README](https://github.com/ProtonDriveApps/sdk/blob/main/cli/README.md#usage).
 
